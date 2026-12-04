@@ -2,6 +2,7 @@ import Image from "next/image";
 
 // ============================================================
 // EDIT HERE: name, images, and content
+// Colors live in app/globals.css (ink, bark, clay, mocha, taupe, sand, fog, mist, brand)
 // ============================================================
 const HOSPITAL = "Borneo Care";
 
@@ -21,13 +22,13 @@ const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
-// "tint" is the pastel background color of each card
+// "tint" is the soft background color of each card
 const specialties = [
-  { icon: "🚑", title: "Emergency Care", text: "A 24/7 emergency unit with rapid triage and on-call specialists.", tint: "bg-orange-50" },
-  { icon: "🧸", title: "Pediatrics", text: "Gentle, child-friendly care from newborn check-ups to teen years.", tint: "bg-sky-50" },
-  { icon: "🌸", title: "Women's Health", text: "Caring support for every stage, from check-ups to maternity.", tint: "bg-rose-50" },
-  { icon: "🦴", title: "Orthopedics", text: "Bone, joint, and sports injury care with a clear recovery plan.", tint: "bg-emerald-50" },
-  { icon: "🔬", title: "Laboratory & Imaging", text: "Accurate tests and modern imaging with fast results.", tint: "bg-indigo-50" },
+  { icon: "🚑", title: "Emergency Care", text: "A 24/7 emergency unit with rapid triage and on-call specialists.", tint: "bg-sand/30" },
+  { icon: "🧸", title: "Pediatrics", text: "Gentle, child-friendly care from newborn check-ups to teen years.", tint: "bg-brand/10" },
+  { icon: "🌸", title: "Women's Health", text: "Caring support for every stage, from check-ups to maternity.", tint: "bg-clay/15" },
+  { icon: "🦴", title: "Orthopedics", text: "Bone, joint, and sports injury care with a clear recovery plan.", tint: "bg-taupe/25" },
+  { icon: "🔬", title: "Laboratory & Imaging", text: "Accurate tests and modern imaging with fast results.", tint: "bg-mocha/20" },
 ];
 
 const aboutStats = [
@@ -76,7 +77,7 @@ const contactItems = [
 
 // Style shared by the booking form fields
 const fieldClass =
-  "w-full rounded-full border border-white/40 bg-transparent px-5 py-3 text-sm text-white outline-none placeholder:text-teal-100 focus:border-white [color-scheme:dark]";
+  "w-full rounded-full border border-white/40 bg-transparent px-5 py-3 text-sm text-white outline-none placeholder:text-white/70 focus:border-white [color-scheme:dark]";
 
 // ============================================================
 // Small reusable pieces
@@ -96,7 +97,7 @@ function ImageSlot({
   priority?: boolean;
 }) {
   return (
-    <div className={`relative overflow-hidden rounded-3xl bg-teal-100 ring-1 ring-teal-200 ${className}`}>
+    <div className={`relative overflow-hidden rounded-3xl bg-sand/40 ring-1 ring-sand ${className}`}>
       {src ? (
         <Image
           src={src}
@@ -107,7 +108,7 @@ function ImageSlot({
           className="object-cover"
         />
       ) : (
-        <div className="grid h-full place-items-center px-4 text-center text-xs font-medium text-teal-700 sm:text-sm">
+        <div className="grid h-full place-items-center px-4 text-center text-xs font-medium text-bark sm:text-sm">
           {label}
         </div>
       )}
@@ -119,9 +120,9 @@ function ImageSlot({
 function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
   return (
     <div className="mx-auto mb-12 max-w-2xl text-center">
-      <p className="text-sm font-semibold uppercase tracking-wide text-teal-600">{eyebrow}</p>
-      <h2 className="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">{title}</h2>
-      {text && <p className="mt-4 text-slate-600">{text}</p>}
+      <p className="text-sm font-semibold uppercase tracking-wide text-brand">{eyebrow}</p>
+      <h2 className="mt-2 text-3xl font-bold text-ink sm:text-4xl">{title}</h2>
+      {text && <p className="mt-4 text-ink/70">{text}</p>}
     </div>
   );
 }
@@ -131,18 +132,18 @@ function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: string
 // ============================================================
 export default function Page() {
   return (
-    <div id="top" className="bg-white text-slate-800">
+    <div id="top" className="bg-white text-ink">
       {/* NAVBAR */}
-      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-mist/60 bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a href="#top" className="flex items-center gap-2 text-lg font-bold text-teal-700">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal-600 text-white">+</span>
+          <a href="#top" className="flex items-center gap-2 text-lg font-bold text-ink">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-white">+</span>
             {HOSPITAL}
           </a>
 
-          <nav className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
+          <nav className="hidden items-center gap-8 text-sm font-medium text-ink/70 md:flex">
             {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className="transition hover:text-teal-700">
+              <a key={link.href} href={link.href} className="transition hover:text-brand">
                 {link.label}
               </a>
             ))}
@@ -151,18 +152,18 @@ export default function Page() {
           <div className="flex items-center gap-3">
             <a
               href="#contact"
-              className="rounded-full border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-800 transition hover:border-teal-600 hover:text-teal-700 sm:px-5 sm:text-sm"
+              className="rounded-full border border-mist px-4 py-2 text-xs font-semibold text-ink transition hover:border-brand hover:text-brand sm:px-5 sm:text-sm"
             >
               Book Appointment →
             </a>
             {/* Mobile menu: plain HTML details/summary, no JavaScript needed */}
             <details className="relative md:hidden">
-              <summary className="cursor-pointer list-none rounded-lg border border-slate-300 px-3 py-2 text-xs font-medium">
+              <summary className="cursor-pointer list-none rounded-lg border border-mist px-3 py-2 text-xs font-medium">
                 Menu
               </summary>
-              <div className="absolute right-0 mt-2 w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+              <div className="absolute right-0 mt-2 w-48 rounded-xl border border-mist bg-white p-2 shadow-lg">
                 {navLinks.map((link) => (
-                  <a key={link.href} href={link.href} className="block rounded-lg px-3 py-2 text-sm hover:bg-slate-100">
+                  <a key={link.href} href={link.href} className="block rounded-lg px-3 py-2 text-sm hover:bg-sand/20">
                     {link.label}
                   </a>
                 ))}
@@ -177,15 +178,15 @@ export default function Page() {
         <section className="pb-16 pt-14 sm:pt-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mx-auto max-w-3xl text-center">
-              <h1 className="text-4xl font-bold leading-tight text-slate-900 sm:text-6xl">
+              <h1 className="text-4xl font-bold leading-tight text-ink sm:text-6xl">
                 Healthcare that feels like home
               </h1>
-              <p className="mx-auto mt-6 max-w-xl text-lg text-slate-600">
+              <p className="mx-auto mt-6 max-w-xl text-lg text-ink/70">
                 From emergency response to everyday check-ups, our team is here for you and your family around the clock.
               </p>
               <a
                 href="#contact"
-                className="mt-8 inline-block rounded-full bg-teal-600 px-8 py-3.5 font-semibold text-white transition hover:bg-teal-700"
+                className="mt-8 inline-block rounded-full bg-brand px-8 py-3.5 font-semibold text-white transition hover:bg-brand-soft"
               >
                 Start a Checkup Now →
               </a>
@@ -199,13 +200,13 @@ export default function Page() {
           </div>
         </section>
 
-        {/* SERVICES: heading in the first cell, pastel cards in the rest */}
+        {/* SERVICES: heading in the first cell, soft colored cards in the rest */}
         <section id="services" className="scroll-mt-20 pb-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               <div className="flex flex-col justify-center sm:col-span-2 lg:col-span-1">
-                <p className="text-sm font-semibold uppercase tracking-wide text-teal-600">Services</p>
-                <h2 className="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">
+                <p className="text-sm font-semibold uppercase tracking-wide text-brand">Services</p>
+                <h2 className="mt-2 text-3xl font-bold text-ink sm:text-4xl">
                   Complete care, right nearby
                 </h2>
               </div>
@@ -213,8 +214,8 @@ export default function Page() {
                 <div key={s.title} className={`rounded-2xl p-6 ${s.tint}`}>
                   {/* Replace the emoji with your own illustration later */}
                   <div className="text-5xl">{s.icon}</div>
-                  <h3 className="mt-10 text-xl font-semibold text-slate-900">{s.title}</h3>
-                  <p className="mt-2 text-sm text-slate-600">{s.text}</p>
+                  <h3 className="mt-10 text-xl font-semibold text-ink">{s.title}</h3>
+                  <p className="mt-2 text-sm text-ink/70">{s.text}</p>
                 </div>
               ))}
             </div>
@@ -223,35 +224,35 @@ export default function Page() {
 
         {/* ABOUT: soft panel, two staggered photos, years badge */}
         <section id="about" className="scroll-mt-20 px-4 pb-20 sm:px-6">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 rounded-3xl bg-teal-50 p-6 sm:p-10 lg:grid-cols-2">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 rounded-3xl bg-sand/25 p-6 sm:p-10 lg:grid-cols-2">
             <div className="relative grid grid-cols-2 gap-4 pb-8">
               <ImageSlot src={images.aboutOne} label="About photo 1" className="mt-10 aspect-[3/4]" />
               <ImageSlot src={images.aboutTwo} label="About photo 2" className="aspect-[3/4]" />
               <div className="absolute bottom-0 left-1/2 grid h-24 w-24 -translate-x-1/2 place-items-center rounded-full bg-white text-center shadow-md">
-                <span className="text-xl font-bold text-teal-700">
+                <span className="text-xl font-bold text-brand">
                   15+
-                  <span className="block text-[10px] font-medium uppercase text-slate-500">years</span>
+                  <span className="block text-[10px] font-medium uppercase text-ink/60">years</span>
                 </span>
               </div>
             </div>
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wide text-teal-600">Who we are</p>
-              <h2 className="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">About {HOSPITAL}</h2>
-              <p className="mt-4 text-slate-600">
+              <p className="text-sm font-semibold uppercase tracking-wide text-brand">Who we are</p>
+              <h2 className="mt-2 text-3xl font-bold text-ink sm:text-4xl">About {HOSPITAL}</h2>
+              <p className="mt-4 text-ink/70">
                 Our dedicated team of healthcare professionals works closely with you to understand your needs and
                 build a care plan that fits your life.
               </p>
               <a
                 href="#contact"
-                className="mt-6 inline-block rounded-full bg-teal-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-teal-700"
+                className="mt-6 inline-block rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-soft"
               >
                 Book a visit →
               </a>
               <div className="mt-8 grid grid-cols-2 gap-4">
                 {aboutStats.map((s) => (
                   <div key={s.label} className="rounded-2xl bg-white p-4 text-center shadow-sm">
-                    <p className="text-2xl font-bold text-teal-700">{s.value}</p>
-                    <p className="text-sm text-slate-500">{s.label}</p>
+                    <p className="text-2xl font-bold text-brand">{s.value}</p>
+                    <p className="text-sm text-ink/60">{s.label}</p>
                   </div>
                 ))}
               </div>
@@ -260,17 +261,17 @@ export default function Page() {
         </section>
 
         {/* WHY US */}
-        <section className="bg-teal-700 py-20 text-white">
+        <section className="bg-bark py-20 text-white">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mx-auto mb-12 max-w-2xl text-center">
-              <p className="text-sm font-semibold uppercase tracking-wide text-teal-200">Why choose us</p>
+              <p className="text-sm font-semibold uppercase tracking-wide text-sand">Why choose us</p>
               <h2 className="mt-2 text-3xl font-bold sm:text-4xl">The difference you will feel</h2>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {features.map((f) => (
                 <div key={f.title} className="rounded-2xl bg-white/10 p-6">
                   <h3 className="text-lg font-semibold">{f.title}</h3>
-                  <p className="mt-2 text-sm text-teal-50">{f.text}</p>
+                  <p className="mt-2 text-sm text-sand">{f.text}</p>
                 </div>
               ))}
             </div>
@@ -281,23 +282,23 @@ export default function Page() {
         <section className="py-20">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
             <div>
-              <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">Your visit, made simple</h2>
-              <ol className="mt-8 divide-y divide-slate-200">
+              <h2 className="text-3xl font-bold text-ink sm:text-4xl">Your visit, made simple</h2>
+              <ol className="mt-8 divide-y divide-mist/70">
                 {steps.map((s, i) => (
                   <li key={s.title} className="flex gap-4 py-5">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-teal-100 font-bold text-teal-700">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand/10 font-bold text-brand">
                       {i + 1}
                     </span>
                     <div>
-                      <h3 className="font-semibold text-slate-900">{s.title}</h3>
-                      <p className="mt-1 text-sm text-slate-600">{s.text}</p>
+                      <h3 className="font-semibold text-ink">{s.title}</h3>
+                      <p className="mt-1 text-sm text-ink/70">{s.text}</p>
                     </div>
                   </li>
                 ))}
               </ol>
               <a
                 href="#contact"
-                className="mt-6 inline-block rounded-full bg-teal-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-teal-700"
+                className="mt-6 inline-block rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-soft"
               >
                 Start a Checkup Now →
               </a>
@@ -307,19 +308,19 @@ export default function Page() {
         </section>
 
         {/* DOCTORS */}
-        <section id="doctors" className="scroll-mt-20 bg-slate-50 py-20">
+        <section id="doctors" className="scroll-mt-20 bg-sand/15 py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <SectionTitle eyebrow="Our doctors" title="Meet the team" text="Experienced specialists, ready to listen." />
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {doctors.map((d) => (
-                <div key={d.name} className="rounded-2xl border border-slate-200 bg-white p-6 text-center">
+                <div key={d.name} className="rounded-2xl border border-mist/70 bg-white p-6 text-center">
                   {/* Replace this circle with a doctor photo later */}
-                  <div className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-teal-100 text-3xl font-bold text-teal-700">
+                  <div className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-sand/50 text-3xl font-bold text-bark">
                     {d.name.replace("Dr. ", "").charAt(0)}
                   </div>
-                  <h3 className="mt-4 font-semibold text-slate-900">{d.name}</h3>
-                  <p className="text-sm font-medium text-teal-600">{d.role}</p>
-                  <p className="mt-2 text-sm text-slate-500">{d.days}</p>
+                  <h3 className="mt-4 font-semibold text-ink">{d.name}</h3>
+                  <p className="text-sm font-medium text-brand">{d.role}</p>
+                  <p className="mt-2 text-sm text-ink/60">{d.days}</p>
                 </div>
               ))}
             </div>
@@ -328,15 +329,15 @@ export default function Page() {
 
         {/* TESTIMONIALS */}
         <section className="px-4 py-20 sm:px-6">
-          <div className="mx-auto max-w-6xl rounded-3xl bg-orange-50 px-6 py-14 sm:px-10">
+          <div className="mx-auto max-w-6xl rounded-3xl bg-sand/30 px-6 py-14 sm:px-10">
             <SectionTitle eyebrow="Testimonials" title="What patients are saying" />
             <div className="grid gap-6 md:grid-cols-3">
               {testimonials.map((t) => (
                 <figure key={t.name} className="rounded-2xl bg-white p-6 shadow-sm">
-                  <blockquote className="italic text-slate-700">“{t.quote}”</blockquote>
+                  <blockquote className="italic text-ink/80">“{t.quote}”</blockquote>
                   <figcaption className="mt-4 text-sm">
-                    <span className="font-semibold text-slate-900">{t.name}</span>
-                    <span className="text-slate-500"> · {t.role}</span>
+                    <span className="font-semibold text-ink">{t.name}</span>
+                    <span className="text-ink/60"> · {t.role}</span>
                   </figcaption>
                 </figure>
               ))}
@@ -352,10 +353,10 @@ export default function Page() {
               {posts.map((p) => (
                 <article key={p.title}>
                   <ImageSlot src={p.image} label="Article image" className="aspect-[4/3]" />
-                  <p className="mt-4 text-xs text-slate-500">
-                    <span className="font-semibold text-teal-600">{p.category}</span> · {p.date}
+                  <p className="mt-4 text-xs text-ink/60">
+                    <span className="font-semibold text-brand">{p.category}</span> · {p.date}
                   </p>
-                  <h3 className="mt-2 text-lg font-semibold text-slate-900">{p.title}</h3>
+                  <h3 className="mt-2 text-lg font-semibold text-ink">{p.title}</h3>
                 </article>
               ))}
             </div>
@@ -364,7 +365,7 @@ export default function Page() {
 
         {/* BOOKING: big colored call to action with a form */}
         <section id="contact" className="scroll-mt-20 px-4 pb-20 sm:px-6">
-          <div className="mx-auto max-w-6xl rounded-3xl bg-teal-600 px-6 py-12 text-white sm:px-14 sm:py-16">
+          <div className="mx-auto max-w-6xl rounded-3xl bg-brand px-6 py-12 text-white sm:px-14 sm:py-16">
             <h2 className="text-center text-4xl font-bold sm:text-6xl">Book Appointment</h2>
             <p className="mt-10 font-semibold">Book your appointment today</p>
             {/* This form is front-end only for now: it does not send data anywhere yet */}
@@ -375,7 +376,7 @@ export default function Page() {
               <input type="time" name="time" aria-label="Time" className={fieldClass} />
               <button
                 type="submit"
-                className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-teal-700 transition hover:bg-teal-50"
+                className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand transition hover:bg-white/90"
               >
                 Submit Now →
               </button>
@@ -385,17 +386,17 @@ export default function Page() {
       </main>
 
       {/* FOOTER */}
-      <footer className="bg-slate-900 text-slate-300">
+      <footer className="bg-ink text-mist">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
           <div>
             <a href="#top" className="flex items-center gap-2 text-lg font-bold text-white">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal-600">+</span>
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand">+</span>
               {HOSPITAL}
             </a>
             <ul className="mt-6 space-y-3 text-sm">
               {contactItems.map((c) => (
                 <li key={c.label}>
-                  <span className="block text-xs font-semibold uppercase tracking-wide text-teal-400">{c.label}</span>
+                  <span className="block text-xs font-semibold uppercase tracking-wide text-sand">{c.label}</span>
                   {c.value}
                 </li>
               ))}
@@ -422,7 +423,7 @@ export default function Page() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-slate-800 py-6 text-center text-sm text-slate-500">
+        <div className="border-t border-white/10 py-6 text-center text-sm text-fog">
           <p>
             © {new Date().getFullYear()} {HOSPITAL} Hospital. All rights reserved.
           </p>

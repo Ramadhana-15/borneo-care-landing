@@ -1,22 +1,21 @@
 import Image from "next/image";
 import {
-  Activity,
   Ambulance,
-  ArrowRight,
   ArrowUpRight,
   Baby,
-  CalendarDays,
   Check,
+  Clock,
   FlaskConical,
+  Heart,
   HeartPulse,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   Scissors,
-  ShieldCheck,
-  Star,
   Stethoscope,
 } from "lucide-react";
+import { BookingBar, QuickMessage } from "./booking-bar";
 
 // ============================================================
 // EDIT HERE: name, contact, images, and content
@@ -25,10 +24,14 @@ import {
 const HOSPITAL = "Borneo Care";
 const PHONE = "(0000) 000-0000";
 const EMERGENCY = "(0000) 911-000";
+// WhatsApp number: digits only, with country code. Example: "6281234567890"
+const WHATSAPP = "6200000000000";
 
-// Put your images in the /public folder and write the file name here
-// (example: hero: "/hero.jpg"). Leave "" to show a placeholder.
-// logo: a square icon, for example "/logo-icon.png" ("" shows the green "+" box).
+// Serif style for big headlines (font is loaded in layout.tsx)
+const display = "[font-family:var(--font-dm-serif)] font-normal";
+
+// Put your images in the /public folder and write the file name here.
+// Leave "" to show a placeholder.
 const images = {
   logo: "/logo-icon.png",
   hero: "/hero.jpg",
@@ -37,71 +40,86 @@ const images = {
 
 const navLinks = [
   { label: "Home", href: "#top" },
-  { label: "Services", href: "#services" },
+  { label: "Care", href: "#services" },
   { label: "Doctors", href: "#doctors" },
   { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "#booking" },
 ];
 
-const badges = [
-  { icon: Activity, label: "24/7 Emergency" },
-  { icon: ShieldCheck, label: "Licensed doctors" },
-  { icon: CalendarDays, label: "Easy rescheduling" },
+const perks = ["Clear explanations", "Indonesian and English", "BPJS and insurance accepted"];
+
+// Small cards next to the big emergency card
+const smallServices = [
+  { icon: Stethoscope, title: "General care", text: "Check-ups and everyday health questions, answered without hurry." },
+  { icon: Baby, title: "Children", text: "Calm, playful care for babies, kids, and teenagers." },
+  { icon: Heart, title: "Women", text: "Support through every stage, from routine visits to maternity." },
+  { icon: HeartPulse, title: "Heart", text: "Screening and long-term care for a healthy heart." },
 ];
 
-const services = [
-  { icon: Stethoscope, title: "General Consultation", text: "Routine check-ups and personal health advice from our general physicians." },
-  { icon: Ambulance, title: "Emergency Care", text: "A 24/7 emergency unit with quick triage and a ready critical care team." },
-  { icon: HeartPulse, title: "Cardiology", text: "Heart screening, treatment, and long-term care for a healthier heart." },
-  { icon: Baby, title: "Pediatrics", text: "Gentle care for babies, children, and teenagers as they grow." },
-  { icon: FlaskConical, title: "Laboratory", text: "Reliable tests with fast results delivered straight to your doctor." },
-  { icon: Scissors, title: "Surgery", text: "Modern operating rooms and experienced surgeons for safer procedures." },
+// Wide cards on the bottom row
+const wideServices = [
+  { icon: FlaskConical, title: "Laboratory and imaging", text: "Clear results, delivered quickly to you and your doctor.", tone: "bg-mint" },
+  { icon: Scissors, title: "Surgery", text: "Experienced surgeons and modern operating rooms for safer procedures.", tone: "bg-sand" },
 ];
 
-const checklist = [
-  "Patient-first care with clear explanations",
-  "Experienced, licensed specialists",
-  "Modern diagnostic and treatment facilities",
+const serviceNames = [
+  "General care",
+  "Children",
+  "Women",
+  "Heart",
+  "Laboratory and imaging",
+  "Surgery",
+  "Emergency care",
 ];
 
-const stats = [
-  { value: "50+", label: "Doctors" },
-  { value: "10k+", label: "Patients" },
-  { value: "15+", label: "Years of care" },
+const aboutStats = [
+  { value: "7", label: "Departments" },
+  { value: "2011", label: "Opened" },
+  { value: "24 h", label: "Emergency unit" },
 ];
 
 const doctors = [
-  { name: "Dr. Alya Pratama", role: "Pediatrician", rating: "4.9", years: "9+", image: "/doctor-alya.jpg" },
-  { name: "Dr. Raka Wijaya", role: "Internal Medicine", rating: "4.8", years: "14+", image: "/doctor-raka.jpg" },
-  { name: "Dr. Maya Santoso", role: "Obstetrics & Gynecology", rating: "5.0", years: "10+", image: "/doctor-maya.jpg" },
-  { name: "Dr. Dimas Hartono", role: "Surgeon", rating: "4.9", years: "8+", image: "/doctor-dimas.jpg" },
+  { name: "Dr. Alya Pratama", role: "Pediatrician", days: "Mon - Thu, 09:00 - 14:00", image: "/doctor-alya.jpg" },
+  { name: "Dr. Raka Wijaya", role: "Internal Medicine", days: "Mon - Fri, 10:00 - 16:00", image: "/doctor-raka.jpg" },
+  { name: "Dr. Maya Santoso", role: "Obstetrics and Gynecology", days: "Tue - Sat, 09:00 - 13:00", image: "/doctor-maya.jpg" },
+  { name: "Dr. Dimas Hartono", role: "Surgeon", days: "Wed - Sat, 13:00 - 18:00", image: "/doctor-dimas.jpg" },
 ];
 
 const contactItems = [
-  { icon: MapPin, value: "Jl. Contoh Raya No. 1, East Kalimantan, Indonesia" },
-  { icon: Phone, value: PHONE },
-  { icon: Mail, value: "hello@borneocare.example" },
+  { icon: Phone, label: "Call us", value: PHONE },
+  { icon: MessageCircle, label: "WhatsApp", value: "Chat with our front desk" },
+  { icon: MapPin, label: "Visit us", value: "Jl. Contoh Raya No. 1, East Kalimantan, Indonesia" },
+  { icon: Mail, label: "Email", value: "hello@borneocare.example" },
 ];
+
+const hours = [
+  { label: "Emergency", value: "24 hours, every day" },
+  { label: "Outpatient", value: "Mon - Sat, 08:00 - 20:00" },
+  { label: "Visiting", value: "Daily, 10:00 - 12:00 and 16:00 - 20:00" },
+];
+
+// Turns "(0000) 911-000" into "tel:0000911000"
+const tel = (n: string) => `tel:${n.replace(/[^0-9+]/g, "")}`;
 
 // ============================================================
 // Small reusable pieces
 // ============================================================
 
 // The logo icon, used in the navbar and the footer.
-// Shows your image if images.logo is filled, otherwise the green "+" box.
 function Logo() {
   return images.logo ? (
-    <Image src={images.logo} alt="" width={36} height={36} className="h-9 w-9 rounded-xl" />
+    <Image src={images.logo} alt="" width={36} height={36} className="h-9 w-9 rounded-full" />
   ) : (
-    <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-white">+</span>
+    <span className="grid h-9 w-9 place-items-center rounded-full bg-brand text-white">+</span>
   );
 }
 
-// A rounded image box. Shows your image if "src" is filled, otherwise a placeholder.
+// An image box. Shows your image if "src" is filled, otherwise a placeholder.
+// "className" sets the shape (rounded corners, aspect ratio).
 function ImageSlot({
   src,
   label,
-  className = "aspect-[4/5]",
+  className = "",
   priority = false,
 }: {
   src: string;
@@ -110,14 +128,14 @@ function ImageSlot({
   priority?: boolean;
 }) {
   return (
-    <div className={`relative overflow-hidden rounded-3xl bg-mint ring-1 ring-line ${className}`}>
+    <div className={`relative overflow-hidden bg-mint ${className}`}>
       {src ? (
         <Image
           src={src}
           alt={label}
           fill
           priority={priority}
-          sizes="(min-width: 1024px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 40vw, 100vw"
           className="object-cover"
         />
       ) : (
@@ -126,15 +144,6 @@ function ImageSlot({
         </div>
       )}
     </div>
-  );
-}
-
-// Small rounded label above a heading, like "Our Services".
-function Chip({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-block rounded-full bg-mint px-3 py-1 text-xs font-semibold text-brand-dark">
-      {children}
-    </span>
   );
 }
 
@@ -147,7 +156,7 @@ export default function Page() {
       {/* NAVBAR */}
       <header className="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a href="#top" className="flex items-center gap-2 text-lg font-bold">
+          <a href="#top" className="flex items-center gap-2.5 text-lg font-bold">
             <Logo />
             {HOSPITAL}
           </a>
@@ -161,14 +170,14 @@ export default function Page() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <span className="hidden items-center gap-2 rounded-full bg-mint px-3 py-1.5 text-xs font-medium text-brand-dark lg:flex">
-              <Phone className="h-3.5 w-3.5" /> {PHONE}
-            </span>
+            <a href={tel(PHONE)} className="hidden items-center gap-2 text-sm font-medium text-ink/70 lg:flex">
+              <Phone className="h-4 w-4 text-brand" /> {PHONE}
+            </a>
             <a
-              href="#contact"
-              className="rounded-full bg-brand px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-dark sm:px-5 sm:text-sm"
+              href="#booking"
+              className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand"
             >
-              Book Appointment
+              Book a visit
             </a>
             {/* Mobile menu: plain HTML details/summary, no JavaScript needed */}
             <details className="relative md:hidden">
@@ -188,216 +197,193 @@ export default function Page() {
       </header>
 
       <main>
-        {/* HERO: text on the left, image with floating cards on the right */}
-        <section className="pb-20 pt-12 sm:pt-16">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+        {/* HERO: headline on the left, arch-shaped image on the right, booking bar below */}
+        <section className="pb-20 pt-10 sm:pt-16">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
-              <Chip>Trusted by thousands of families</Chip>
-              <h1 className="mt-6 text-4xl font-bold leading-tight sm:text-6xl">
-                Healthcare that
-                <span className="block text-brand underline decoration-brand/30 decoration-4 underline-offset-8">
-                  feels like home
-                </span>
+              <p className="inline-flex items-center gap-2 text-sm font-semibold text-clay">
+                <Clock className="h-4 w-4" /> Open 24 hours, East Kalimantan
+              </p>
+              <h1 className={`${display} mt-5 text-5xl leading-[1.05] sm:text-7xl`}>
+                Care <span className="italic text-brand">rooted in Borneo</span>, close to every family.
               </h1>
-              <p className="mt-6 max-w-md text-lg text-ink/60">
-                Experienced doctors, modern facilities, and a team that listens. Everything you need, close to home.
+              <p className="mt-6 max-w-lg text-lg text-ink/60">
+                Friendly specialists, clear answers, and a hospital that is ready when you need it.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
+                  href="#booking"
+                  className="rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
                 >
-                  Book Appointment <ArrowRight className="h-4 w-4" />
+                  Book a visit
                 </a>
                 <a
                   href="#services"
-                  className="rounded-full border border-line px-7 py-3.5 text-sm font-semibold transition hover:border-brand hover:text-brand"
+                  className="rounded-full border border-ink/15 px-7 py-3.5 text-sm font-semibold transition hover:border-brand hover:text-brand"
                 >
-                  Explore Services
+                  See our care
                 </a>
               </div>
-              <ul className="mt-8 flex flex-wrap gap-3">
-                {badges.map((b) => (
-                  <li
-                    key={b.label}
-                    className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-2 text-xs font-medium text-ink/70"
-                  >
-                    <b.icon className="h-4 w-4 text-brand" /> {b.label}
+              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/70">
+                {perks.map((p) => (
+                  <li key={p} className="inline-flex items-center gap-2">
+                    <Check className="h-4 w-4 text-brand" /> {p}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-              <ImageSlot src={images.hero} label={`${HOSPITAL} hero image`} className="aspect-[4/5]" priority />
-
-              {/* Floating cards: shown on top of the image */}
-              <span className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white">
-                <span className="h-2 w-2 rounded-full bg-brand" /> Live Support
-              </span>
-              <div className="absolute left-3 top-16 flex items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-lg sm:-left-6 sm:top-10">
+            <div className="relative mx-auto w-full max-w-md">
+              <ImageSlot
+                src={images.hero}
+                label={`${HOSPITAL} hero image`}
+                className="aspect-[4/5] rounded-t-[999px] rounded-b-3xl ring-1 ring-line"
+                priority
+              />
+              {/* Two floating cards on top of the image */}
+              <div className="absolute -left-3 bottom-12 flex items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-lg sm:-left-8">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-mint text-brand">
-                  <CalendarDays className="h-5 w-5" />
+                  <Clock className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="text-xs text-ink/60">Next available</p>
-                  <p className="text-sm font-semibold">Today, 2:30 PM</p>
+                  <p className="text-xs text-ink/60">Emergency unit</p>
+                  <p className="text-sm font-semibold">Open 24 hours</p>
                 </div>
               </div>
-              <a
-                href="#contact"
-                className="absolute right-3 top-1/2 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white shadow-lg sm:-right-4"
-              >
-                Book Now
-              </a>
-              <div className="absolute bottom-4 right-3 max-w-[15rem] rounded-2xl bg-white p-4 shadow-lg sm:-right-4">
-                <div className="flex items-center gap-1 text-xs font-semibold">
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                  <span className="ml-1">4.9</span>
-                </div>
-                <p className="mt-2 text-xs text-ink/70">“The doctors really took the time to listen.”</p>
-                <p className="mt-1 text-xs font-semibold">Sarah M.</p>
+              <div className="absolute -right-2 top-14 rounded-2xl bg-forest px-4 py-3 text-white shadow-lg sm:-right-6">
+                <p className="text-xs text-white/70">No appointment needed</p>
+                <p className="text-sm font-semibold">Walk-ins welcome</p>
               </div>
             </div>
           </div>
+
+          {/* Booking bar: opens WhatsApp with the chosen details */}
+          <div className="mx-auto mt-14 max-w-5xl px-4 sm:px-6">
+            <BookingBar whatsapp={WHATSAPP} services={serviceNames} doctors={doctors.map((d) => d.name)} />
+          </div>
         </section>
 
-        {/* SERVICES */}
-        <section id="services" className="scroll-mt-20 bg-mist py-20">
+        {/* SERVICES: bento grid, one big card plus smaller ones */}
+        <section id="services" className="scroll-mt-20 pb-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div className="mb-10 grid gap-4 lg:grid-cols-2 lg:items-end">
               <div>
-                <Chip>Our Services</Chip>
-                <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
-                  Complete care for <span className="text-brand">you and your family</span>
-                </h2>
+                <p className="text-sm font-semibold text-clay">What we do</p>
+                <h2 className={`${display} mt-2 text-4xl sm:text-5xl`}>Care for every stage of life</h2>
               </div>
-              <p className="max-w-sm text-sm text-ink/60">
-                Our departments work side by side so you get the right care without running from place to place.
+              <p className="max-w-md text-ink/60 lg:justify-self-end">
+                Seven departments under one roof, so you are never sent from place to place to get answers.
               </p>
             </div>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {services.map((s) => (
-                <div key={s.title} className="group rounded-2xl border border-line bg-white p-6 transition hover:shadow-md">
-                  <div className="flex items-start justify-between">
-                    <span className="grid h-12 w-12 place-items-center rounded-xl bg-mint text-brand">
-                      <s.icon className="h-6 w-6" />
-                    </span>
-                    <span className="grid h-8 w-8 place-items-center rounded-full border border-line text-ink/50 transition group-hover:bg-brand group-hover:text-white">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {/* Big card: emergency */}
+              <div className="flex flex-col justify-between rounded-3xl bg-forest p-8 text-white sm:col-span-2 lg:row-span-2">
+                <div>
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10">
+                    <Ambulance className="h-6 w-6" />
+                  </span>
+                  <h3 className={`${display} mt-6 text-3xl sm:text-4xl`}>Emergency care, any hour</h3>
+                  <p className="mt-3 max-w-sm text-white/70">
+                    Our emergency unit never closes. Triage starts the moment you arrive, with specialists on call.
+                  </p>
+                </div>
+                <a href={tel(EMERGENCY)} className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sand">
+                  <Phone className="h-4 w-4" /> Emergency line {EMERGENCY}
+                </a>
+              </div>
+
+              {/* Small cards */}
+              {smallServices.map((s) => (
+                <div
+                  key={s.title}
+                  className="rounded-3xl border border-line bg-white p-6 transition hover:border-brand/40 hover:shadow-md"
+                >
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-mint text-brand">
+                    <s.icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-5 font-semibold">{s.title}</h3>
+                  <p className="mt-1.5 text-sm text-ink/60">{s.text}</p>
+                </div>
+              ))}
+
+              {/* Wide cards */}
+              {wideServices.map((s) => (
+                <div key={s.title} className={`flex items-start gap-5 rounded-3xl p-6 sm:col-span-2 ${s.tone}`}>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white text-brand">
+                    <s.icon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="font-semibold">{s.title}</h3>
+                    <p className="mt-1.5 text-sm text-ink/60">{s.text}</p>
                   </div>
-                  <h3 className="mt-6 text-lg font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-sm text-ink/60">{s.text}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ABOUT / WHY US */}
-        <section id="about" className="scroll-mt-20 py-20">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
-            <div className="relative">
-              <ImageSlot src={images.why} label="About image" className="aspect-[4/5]" />
-              <div className="absolute -bottom-5 right-4 flex items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-lg">
-                <div className="flex -space-x-2">
-                  {["A", "R", "M"].map((letter) => (
-                    <span
-                      key={letter}
-                      className="grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-mint text-xs font-bold text-brand-dark"
-                    >
-                      {letter}
-                    </span>
-                  ))}
-                </div>
-                <p className="max-w-[9rem] text-xs text-ink/70">Families joined our care program this month</p>
-              </div>
-            </div>
+        {/* ABOUT: our story, image on the right */}
+        <section id="about" className="scroll-mt-20 px-4 pb-20 sm:px-6">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 rounded-[2rem] bg-sand p-6 sm:p-12 lg:grid-cols-2">
             <div>
-              <Chip>Why Choose Us</Chip>
-              <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
-                Care you can trust, <span className="text-brand">for every patient</span>
-              </h2>
-              <p className="mt-4 text-ink/60">
-                {HOSPITAL} blends modern medicine with a warm, human touch, because good care is about more than
-                treatment. It is about feeling heard.
+              <p className="text-sm font-semibold text-clay">Our story</p>
+              <h2 className={`${display} mt-2 text-4xl sm:text-5xl`}>A hospital grown from the heart of Borneo</h2>
+              <p className="mt-5 text-ink/70">
+                {HOSPITAL} began with a simple promise: no family should have to travel far for good medical care.
+                Today our team welcomes patients from the city and from villages along the river, in Indonesian and
+                in English.
               </p>
-              <ul className="mt-6 space-y-3">
-                {checklist.map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-sm">
-                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand text-white">
-                      <Check className="h-3.5 w-3.5" />
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 grid grid-cols-3 gap-3">
-                {stats.map((s) => (
-                  <div key={s.label} className="rounded-2xl border border-line bg-mist p-4">
-                    <p className="text-2xl font-bold text-brand">{s.value}</p>
-                    <p className="text-xs text-ink/60">{s.label}</p>
+              <p className="mt-4 text-ink/70">
+                We take our time to listen, explain, and follow up, because good care is more than treatment.
+              </p>
+              <div className="mt-8 grid grid-cols-3 gap-4 border-t border-sand-deep pt-6">
+                {aboutStats.map((s) => (
+                  <div key={s.label}>
+                    <p className={`${display} text-3xl`}>{s.value}</p>
+                    <p className="mt-1 text-xs text-ink/60">{s.label}</p>
                   </div>
                 ))}
               </div>
             </div>
+            <ImageSlot src={images.why} label="About image" className="aspect-[4/5] rounded-3xl" />
           </div>
         </section>
 
-        {/* DOCTORS */}
+        {/* DOCTORS: name sits on top of the photo */}
         <section id="doctors" className="scroll-mt-20 pb-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <Chip>Our Specialists</Chip>
-                <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
-                  Meet the <span className="text-brand">doctors</span>
-                </h2>
-              </div>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium transition hover:border-brand hover:text-brand"
-              >
-                View All Doctors <ArrowRight className="h-4 w-4" />
-              </a>
+            <div className="mb-10">
+              <p className="text-sm font-semibold text-clay">Our specialists</p>
+              <h2 className={`${display} mt-2 text-4xl sm:text-5xl`}>Doctors who take the time</h2>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {doctors.map((d) => (
-                <article key={d.name}>
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-mint">
-                    {d.image ? (
-                      <Image
-                        src={d.image}
-                        alt={d.name}
-                        fill
-                        sizes="(min-width: 1024px) 25vw, 50vw"
-                        className="object-cover"
-                      />
-                    ) : (
-                      <div className="grid h-full place-items-center text-6xl font-bold text-brand/30">
-                        {d.name.replace("Dr. ", "").charAt(0)}
-                      </div>
-                    )}
-                    <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold">
-                      <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                      {d.rating}
-                    </span>
-                    <span className="absolute bottom-3 left-3 rounded-full bg-ink/70 px-3 py-1 text-xs font-medium text-white">
-                      {d.years} years
-                    </span>
+                <article key={d.name} className="relative aspect-[3/4] overflow-hidden rounded-3xl bg-mint">
+                  {d.image ? (
+                    <Image
+                      src={d.image}
+                      alt={d.name}
+                      fill
+                      sizes="(min-width: 1024px) 25vw, 50vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="grid h-full place-items-center text-6xl font-bold text-brand/30">
+                      {d.name.replace("Dr. ", "").charAt(0)}
+                    </div>
+                  )}
+                  <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,rgba(15,46,36,0.9),transparent)] p-5 pt-16 text-white">
+                    <p className="text-xs font-medium text-white/70">{d.role}</p>
+                    <h3 className="text-lg font-semibold">{d.name}</h3>
+                    <p className="mt-1 text-xs text-white/70">{d.days}</p>
                   </div>
-                  <p className="mt-4 text-sm font-medium text-brand">{d.role}</p>
-                  <h3 className="font-semibold">{d.name}</h3>
                   <a
-                    href="#contact"
-                    className="mt-3 flex items-center justify-center gap-2 rounded-full bg-mint py-2.5 text-sm font-medium text-brand-dark transition hover:bg-brand hover:text-white"
+                    href="#booking"
+                    aria-label={`Book with ${d.name}`}
+                    className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink transition hover:bg-brand hover:text-white"
                   >
-                    View Profile <ArrowRight className="h-4 w-4" />
+                    <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </article>
               ))}
@@ -405,59 +391,65 @@ export default function Page() {
           </div>
         </section>
 
-        {/* CALL TO ACTION */}
-        <section id="contact" className="scroll-mt-20 px-4 pb-20 sm:px-6">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-8 rounded-3xl bg-[linear-gradient(135deg,var(--color-brand),var(--color-brand-dark))] px-6 py-12 text-white sm:px-12 sm:py-14">
-            <div className="max-w-lg">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-medium">
-                <span className="h-2 w-2 rounded-full bg-white" /> Available 24/7
-              </span>
-              <h2 className="mt-4 text-3xl font-bold sm:text-5xl">Need to see a doctor?</h2>
-              <p className="mt-4 text-white/80">
-                Book your visit in a few minutes, and our team will take care of the rest.
+        {/* CONTACT: text on the left, short message form on the right */}
+        <section id="booking" className="scroll-mt-20 px-4 pb-20 sm:px-6">
+          <div className="mx-auto grid max-w-6xl gap-10 rounded-[2rem] bg-mint p-6 sm:p-12 lg:grid-cols-2">
+            <div>
+              <p className="text-sm font-semibold text-clay">Get in touch</p>
+              <h2 className={`${display} mt-2 text-4xl sm:text-5xl`}>Ready when you are</h2>
+              <p className="mt-4 max-w-md text-ink/70">
+                Tell us what you need and our front desk will reply with the best time to see you.
               </p>
+              <ul className="mt-8 space-y-5">
+                {contactItems.map((c) => (
+                  <li key={c.label} className="flex items-start gap-4">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-brand">
+                      <c.icon className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold text-ink/60">{c.label}</p>
+                      <p className="font-medium">{c.value}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="flex flex-col items-start gap-5">
-              <a
-                href={`tel:${PHONE.replace(/[^0-9]/g, "")}`}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-brand-dark transition hover:bg-white/90"
-              >
-                Book Appointment <ArrowRight className="h-4 w-4" />
-              </a>
-              <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-white/15">
-                  <Phone className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-xs text-white/70">Emergency hotline</p>
-                  <p className="font-semibold">{EMERGENCY}</p>
-                </div>
-              </div>
-            </div>
+            <QuickMessage whatsapp={WHATSAPP} />
           </div>
         </section>
       </main>
 
       {/* FOOTER */}
       <footer className="bg-forest text-white/70">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
-          <div className="md:col-span-1">
-            <a href="#top" className="flex items-center gap-2 text-lg font-bold text-white">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
+          <div>
+            <a href="#top" className="flex items-center gap-2.5 text-lg font-bold text-white">
               <Logo />
               {HOSPITAL}
             </a>
-            <p className="mt-4 text-sm">Compassionate, modern healthcare for every family.</p>
-            <ul className="mt-5 space-y-3 text-sm">
-              {contactItems.map((c) => (
-                <li key={c.value} className="flex items-start gap-2">
-                  <c.icon className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-                  {c.value}
+            <p className="mt-4 max-w-xs text-sm">Friendly, modern healthcare for every family in East Kalimantan.</p>
+            <a
+              href={`https://wa.me/${WHATSAPP}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
+            >
+              <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
+            </a>
+          </div>
+          <div>
+            <h3 className="font-semibold text-white">Opening hours</h3>
+            <ul className="mt-4 space-y-3 text-sm">
+              {hours.map((h) => (
+                <li key={h.label}>
+                  <span className="block text-xs font-semibold uppercase tracking-wide text-sand">{h.label}</span>
+                  {h.value}
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h3 className="font-semibold text-white">Quick Links</h3>
+            <h3 className="font-semibold text-white">Explore</h3>
             <ul className="mt-4 space-y-3 text-sm">
               {navLinks.map((link) => (
                 <li key={link.href}>
@@ -467,35 +459,6 @@ export default function Page() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div>
-            <h3 className="font-semibold text-white">Services</h3>
-            <ul className="mt-4 space-y-3 text-sm">
-              {services.map((s) => (
-                <li key={s.title}>
-                  <a href="#services" className="transition hover:text-white">
-                    {s.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-semibold text-white">Stay informed</h3>
-            <p className="mt-4 text-sm">Health tips and hospital news, sent to your inbox.</p>
-            {/* Front-end only for now: it does not send data anywhere yet */}
-            <form action="#" className="mt-4 flex items-center gap-2 rounded-full bg-white/10 p-1.5">
-              <input
-                type="email"
-                name="email"
-                placeholder="Enter your email"
-                aria-label="Email address"
-                className="w-full min-w-0 bg-transparent px-3 text-sm text-white outline-none placeholder:text-white/50"
-              />
-              <button type="submit" className="rounded-full bg-brand px-4 py-2 text-xs font-semibold text-white">
-                Subscribe
-              </button>
-            </form>
           </div>
         </div>
         <div className="border-t border-white/10 py-6 text-center text-sm text-white/50">

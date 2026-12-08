@@ -175,10 +175,10 @@ export default function Page() {
             </a>
             <a
               href="#booking"
-              className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand"
-            >
-              Book a visit
-            </a>
+                  className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand sm:block"
+              >
+                Book a visit
+              </a>
             {/* Mobile menu: plain HTML details/summary, no JavaScript needed */}
             <details className="relative md:hidden">
               <summary className="cursor-pointer list-none rounded-lg border border-line px-3 py-2 text-xs font-medium">
@@ -250,7 +250,7 @@ export default function Page() {
                   <p className="text-sm font-semibold">Open 24 hours</p>
                 </div>
               </div>
-              <div className="absolute -right-2 top-14 rounded-2xl bg-forest px-4 py-3 text-white shadow-lg sm:-right-6">
+              <div className="absolute -right-2 top-14 hidden rounded-2xl bg-forest px-4 py-3 text-white shadow-lg sm:-right-6 sm:block">
                 <p className="text-xs text-white/70">No appointment needed</p>
                 <p className="text-sm font-semibold">Walk-ins welcome</p>
               </div>
